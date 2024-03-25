@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js"></script>
+    <link rel="stylesheet" href="~/Projeto.styles.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;1,700&family=DM+Serif+Display:ital@0;1&family=Georama&family=Madimi+One&display=swap" rel="stylesheet">
+
+</head>
+<body class="">
+    
+    <header id="header" class="">
+        <div class="interface">
+            <div class="logo">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img class="logo-navbar" src="/Img/logo-22b6afc349e280d5201c3ed056668815632dad22abf8fbcdb58f2c16e8f75d39.png" />
+                </a>
+
+            </div>
+            <nav class="navbar navbar-expand-sm">
+                
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Validar Ativos</a>
+                            </li>
+                        </ul>
+                
+            </nav>
+
+            <div class="btn-login">
+                <button onclick="document.getElementById('login').style.display='block'"style="width:auto;">
+                    Login
+                </button>
+            </div>
+
+            <div id="login" class="modal">
+
+                <form class="modal-content animate" action="action_page.php" method="post">
+
+     
+
+                    <div class="container">
+                        <label for="uname"><b>Nome de usuario</b></label>
+                        <input type="text" placeholder="Entre com seu Usuário" name="uname" required>
+
+                        <label for="psw"><b>Senha</b></label>
+                        <input type="password" placeholder="Entre com a Senha" name="psw" required>
+
+                        <button type="submit">Acesso</button>
+                        <label>
+                            <input type="checkbox" checked="checked" name="remember"> Lembrar dados
+                        </label>
+                    </div>
+
+                    <div class="container_button">
+                        <button type="button" onclick="document.getElementById('login').style.display='none'"class="cancelbtn">
+                            Cancelar
+                        </button>
+                        <a href="#" class="psw"> Redefinir senha?</a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+        
+        
+    </header>
+        <section class="container">
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+        </section>
+ 
+    
+
+    <footer class="border-top footer text-muted container-fluid">
+        <div class="container" style="color:aliceblue">
+            &copy; 2024 - ProjetoWNB <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+</html>

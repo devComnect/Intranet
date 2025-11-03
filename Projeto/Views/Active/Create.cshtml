@@ -1,0 +1,33 @@
+﻿@model Active
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="NameActive">Nome do Hardware</label>
+        <input asp-for="NameActive" class="form-control" />
+        <span asp-validation-for="NameActive" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Nserie">Numero de Série do Hardware</label>
+        <input asp-for="Nserie" class="form-control" />
+        <span asp-validation-for="Nserie" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ImgUrl">Caminho da imagem</label>
+        <input asp-for="ImgUrl" class="form-control" />
+        <span asp-validation-for="ImgUrl" class="text-danger"></span>
+    </div>
+
+  
+
+    <div class="form-group">
+        <label asp-for="CategoryId">Categorias ( DC1 Ascenty | DC2 Equinix | DC3 Morumbi )</label>
+        <select asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))" class="form-control">
+            <option value="">Selecione uma categoria</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Criar</button>
+</form>

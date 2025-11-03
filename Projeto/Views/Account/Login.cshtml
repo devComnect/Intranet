@@ -1,0 +1,46 @@
+﻿
+@model LoginViewModel
+
+
+
+
+<div id="login" class="modal">
+
+    
+
+    <form asp-controller="Account" asp-action="Login" class="modal-content animate" method="post">
+
+        <div class="container-login">
+
+
+            <span asp-validation-for="UserName" class="text-danger"></span>
+            <label asp-for="UserName" style="font-weight:300">Nome de usuario</label>
+            <input asp-for="UserName" placeholder="Entre com seu Usuário">
+            <br />
+
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <label asp-for="Password" style="font-weight:300">Senha</label>
+            <input asp-for="Password" placeholder="Entre com sua Senha">
+
+            <button type="submit" value="Login">Acesso</button>
+            <input type="submit" class="btn btn-sucess" value="Log in" />
+            
+        </div>
+
+
+        <div class="container_button">
+
+            <a href="#" class="psw"> Redefinir senha?</a>
+            <button type="button" id="btn-cancel" class="cancelbtn"> Cancelar
+                <input type="hidden" asp-for=ReturnUrl />
+            </button>
+            <input type="hidden" asp-for=ReturnUrl/>
+
+        </div>
+
+    </form>
+
+    
+
+    
+</div>

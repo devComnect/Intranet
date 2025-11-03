@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Projeto.Models.Active>
+
+@{
+    ViewData["Title"] = "Pesquisa";
+}
+
+<h1>Pesquisa</h1>
+
+<div class="search-container">
+    <form method="post" action="/Active/Search">
+        <label for="generatorId">GeneratorId</label>
+        <input type="text" id="generatorId" name="generatorId" placeholder="Pesquisar por GeneratorId...">
+        <button type="submit">Buscar</button>
+    </form>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>NameActive</th>
+                <th>Nserie</th>
+                <th>ImgUrl</th>
+                <th>GeneratorId</th>
+                <th>DateCreated</th>
+                <th>LastUpdate</th>
+                <th>Category</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.NameActive)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Nserie)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ImgUrl)</td>
+                    <td>@Html.DisplayFor(modelItem => item.GeneratorId)</td>
+                    <td>@Html.DisplayFor(modelItem => item.DateCreated)</td>
+                    <td>@Html.DisplayFor(modelItem => item.LastUpdate)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Category.CategoryDescription)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.ActiveId">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.ActiveId">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.ActiveId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model != null && !Model.Any())
+{
+    <p>Nenhum resultado encontrado.</p>
+}
